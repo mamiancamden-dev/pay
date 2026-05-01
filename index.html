@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coach Compensation Comparison</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #0f1419;
+    color: #e8e6e3;
+    padding: 40px 20px;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: #fff;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+
+  .header p {
+    color: #8899a6;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 50px;
+  }
+
+  @media (max-width: 900px) {
+    .scenario-grid { grid-template-columns: 1fr; }
+  }
+
+  .scenario-card {
+    background: #1a2028;
+    border-radius: 16px;
+    padding: 28px 24px;
+    border: 1px solid #2a3540;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scenario-card.competitor {
+    border-color: #3d2020;
+    background: linear-gradient(180deg, #1f1618 0%, #1a2028 40%);
+  }
+
+  .scenario-card.current {
+    border-color: #2a3540;
+  }
+
+  .scenario-card.recommended {
+    border-color: #1a4d2e;
+    background: linear-gradient(180deg, #141f1a 0%, #1a2028 40%);
+  }
+
+  .scenario-card.recommended::before {
+    content: 'RECOMMENDED';
+    position: absolute;
+    top: 14px;
+    right: -30px;
+    background: #22c55e;
+    color: #000;
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 4px 36px;
+    transform: rotate(35deg);
+    letter-spacing: 1.5px;
+  }
+
+  .scenario-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .scenario-label.red { color: #ef4444; }
+  .scenario-label.gray { color: #8899a6; }
+  .scenario-label.green { color: #22c55e; }
+
+  .scenario-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .scenario-subtitle {
+    font-size: 0.8rem;
+    color: #6b7d8e;
+    margin-bottom: 20px;
+    line-height: 1.4;
+  }
+
+  .rate-box {
+    background: #111820;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .rate-amount {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .rate-amount.red { color: #ef4444; }
+  .rate-amount.green { color: #22c55e; }
+
+  .rate-label {
+    font-size: 0.75rem;
+    color: #6b7d8e;
+    margin-top: 2px;
+  }
+
+  .rate-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .rate-row .rate-box { flex: 1; }
+  .rate-row .rate-amount { font-size: 1.5rem; }
+
+  .month-table {
+    width: 100%;
+    margin-top: 16px;
+  }
+
+  .month-table th {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: #6b7d8e;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: left;
+    padding: 6px 0;
+    border-bottom: 1px solid #2a3540;
+  }
+
+  .month-table th:last-child,
+  .month-table td:last-child { text-align: right; }
+
+  .month-table td {
+    font-size: 0.85rem;
+    padding: 7px 0;
+    border-bottom: 1px solid #1e2830;
+    color: #c5c0b8;
+  }
+
+  .month-table tr:last-child td {
+    border-bottom: none;
+    font-weight: 700;
+    color: #fff;
+    padding-top: 10px;
+    border-top: 2px solid #2a3540;
+  }
+
+  .month-table tr:last-child td.red { color: #ef4444; }
+  .month-table tr:last-child td.green { color: #22c55e; }
+
+  .perks {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #2a3540;
+  }
+
+  .perk-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+  }
+
+  .perk-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+
+  .perk-icon.yes { background: #1a4d2e; color: #22c55e; }
+  .perk-icon.no { background: #3d2020; color: #ef4444; }
+  .perk-icon.na { background: #2a3540; color: #6b7d8e; }
+
+  .summary {
+    background: #1a2028;
+    border-radius: 16px;
+    border: 1px solid #2a3540;
+    padding: 32px;
+    margin-bottom: 40px;
+  }
+
+  .summary h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: #fff;
+    margin-bottom: 20px;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 900px) {
+    .summary-grid { grid-template-columns: 1fr; }
+  }
+
+  .summary-stat {
+    background: #111820;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .summary-stat .number {
+    font-size: 2rem;
+    font-weight: 700;
+  }
+
+  .summary-stat .number.red { color: #ef4444; }
+  .summary-stat .number.green { color: #22c55e; }
+  .summary-stat .number.white { color: #fff; }
+
+  .summary-stat .label {
+    font-size: 0.75rem;
+    color: #6b7d8e;
+    margin-top: 4px;
+  }
+
+  .summary-stat .sublabel {
+    font-size: 0.7rem;
+    color: #4a5968;
+    margin-top: 2px;
+  }
+
+  .callout {
+    background: linear-gradient(135deg, #1a4d2e 0%, #111820 100%);
+    border: 1px solid #22c55e33;
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+
+  .callout h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: #22c55e;
+    margin-bottom: 10px;
+  }
+
+  .callout p {
+    color: #a8b8c8;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .callout .big-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #22c55e;
+    margin: 12px 0;
+  }
+
+  .footnote {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #4a5968;
+    margin-top: 30px;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>Coaching Compensation Comparison</h1>
+    <p>12-Month Projection: Three Scenarios Side by Side</p>
+  </div>
+
+  <div class="scenario-grid">
+
+    <!-- COMPETITOR -->
+    <div class="scenario-card competitor">
+      <div class="scenario-label red">Scenario A</div>
+      <div class="scenario-title">Outside Company</div>
+      <div class="scenario-subtitle">$250/client, starting from 10 clients, gaining ~4/month with churn. Building from scratch.</div>
+
+      <div class="rate-box">
+        <div class="rate-amount red">$250</div>
+        <div class="rate-label">per client / month</div>
+      </div>
+
+      <table class="month-table">
+        <thead>
+          <tr><th>Month</th><th>Clients</th><th>Monthly Pay</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Month 1</td><td>10</td><td>$2,500</td></tr>
+          <tr><td>Month 2</td><td>14</td><td>$3,500</td></tr>
+          <tr><td>Month 3</td><td>17</td><td>$4,250</td></tr>
+          <tr><td>Month 4</td><td>20</td><td>$5,000</td></tr>
+          <tr><td>Month 5</td><td>23</td><td>$5,750</td></tr>
+          <tr><td>Month 6</td><td>26</td><td>$6,500</td></tr>
+          <tr><td>Month 7</td><td>29</td><td>$7,250</td></tr>
+          <tr><td>Month 8</td><td>31</td><td>$7,750</td></tr>
+          <tr><td>Month 9</td><td>33</td><td>$8,250</td></tr>
+          <tr><td>Month 10</td><td>35</td><td>$8,750</td></tr>
+          <tr><td>Month 11</td><td>37</td><td>$9,250</td></tr>
+          <tr><td>Month 12</td><td>39</td><td>$9,750</td></tr>
+          <tr><td>12-Mo Total</td><td></td><td class="red">$78,500</td></tr>
+        </tbody>
+      </table>
+
+      <div class="perks">
+        <div class="perk-item"><span class="perk-icon no">&#10005;</span> Starts from zero, no existing clients</div>
+        <div class="perk-item"><span class="perk-icon no">&#10005;</span> Must complete certifications for top rate</div>
+        <div class="perk-item"><span class="perk-icon na">?</span> Backend/commission structure unclear</div>
+        <div class="perk-item"><span class="perk-icon no">&#10005;</span> Rebuilding while pregnant with 4th child</div>
+        <div class="perk-item"><span class="perk-icon na">?</span> PTO policy unknown</div>
+      </div>
+    </div>
+
+    <!-- CURRENT STRUCTURE -->
+    <!-- 89 start, +9 new/month, -4 churn/month = net +5/month -->
+    <!-- Pay = clients * $100 base + clients * $22.12 backend = clients * $122.12 -->
+    <div class="scenario-card current">
+      <div class="scenario-label gray">Scenario B</div>
+      <div class="scenario-title">Current Structure</div>
+      <div class="scenario-subtitle">$100/client, 89 clients, gaining 8-9 new/month, losing 3-4/month. Full growth, no raise.</div>
+
+      <div class="rate-box">
+        <div class="rate-amount">$100</div>
+        <div class="rate-label">per client / month</div>
+      </div>
+
+      <table class="month-table">
+        <thead>
+          <tr><th>Month</th><th>Clients</th><th>Monthly Pay</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Month 1</td><td>89</td><td>$10,869</td></tr>
+          <tr><td>Month 2</td><td>94</td><td>$11,479</td></tr>
+          <tr><td>Month 3</td><td>99</td><td>$12,090</td></tr>
+          <tr><td>Month 4</td><td>104</td><td>$12,700</td></tr>
+          <tr><td>Month 5</td><td>109</td><td>$13,311</td></tr>
+          <tr><td>Month 6</td><td>114</td><td>$13,921</td></tr>
+          <tr><td>Month 7</td><td>119</td><td>$14,531</td></tr>
+          <tr><td>Month 8</td><td>124</td><td>$15,142</td></tr>
+          <tr><td>Month 9</td><td>129</td><td>$15,752</td></tr>
+          <tr><td>Month 10</td><td>134</td><td>$16,363</td></tr>
+          <tr><td>Month 11</td><td>139</td><td>$16,973</td></tr>
+          <tr><td>Month 12</td><td>144</td><td>$17,583</td></tr>
+          <tr><td>12-Mo Total</td><td></td><td class="white">$170,714</td></tr>
+        </tbody>
+      </table>
+
+      <div class="perks">
+        <div class="perk-item"><span class="perk-icon yes">&#10003;</span> 89 clients from Day 1</div>
+        <div class="perk-item"><span class="perk-icon yes">&#10003;</span> No backend calls required</div>
+        <div class="perk-item"><span class="perk-icon yes">&#10003;</span> 2 weeks paid time off</div>
+        <div class="perk-item"><span class="perk-icon yes">&#10003;</span> 10% commission on backend deals</div>
+        <div class="perk-item"><span class="perk-icon yes">&#10003;</span> Growing roster with steady client flow</div>
+      </div>
+    </div>
+
+    <!-- ENHANCED STRUCTURE -->
+    <!-- 89 start, +2 new/month at $125, -4 churn/month from $115 pool = net -2/month -->
+    <!-- Backend ~$22.12/client -->
+    <!-- Month 1: 89 all at $115 = $10,235 base + $1,969 backend = $12,204 -->
+    <!-- Month 2: 85 at $115 + 2 at $125 = 87 total. Base = 9,775+250 = $10,025. Backend = 87*22.12 = $1,924. Total = $11,949 -->
+    <!-- Month 3: 81 at $115 + 4 at $125 = 85 total. Base = 9,315+500 = $9,815. Backend = 85*22.12 = $1,880. Total = $11,695 -->
+    <!-- Month 4: 77 at $115 + 6 at $125 = 83. Base = 8,855+750 = $9,605. Backend = $1,836. Total = $11,441 -->
+    <!-- Month 5: 73 at $115 + 8 at $125 = 81. Base = 8,395+1,000 = $9,395. Backend = $1,792. Total = $11,187 -->
+    <!-- Month 6: 69 at $115 + 10 at $125 = 79. Base = 7,935+1,250 = $9,185. Backend = $1,747. Total = $10,932 -->
+    <!-- Month 7: 65 at $115 + 12 at $125 = 77. Base = 7,475+1,500 = $8,975. Backend = $1,703. Total = $10,678 -->
+    <!-- Month 8: 61 at $115 + 14 at $125 = 75. Base = 7,015+1,750 = $8,765. Backend = $1,659. Total = $10,424 -->
+    <!-- Month 9: 57 at $115 + 16 at $125 = 73. Base = 6,555+2,000 = $8,555. Backend = $1,615. Total = $10,170 -->
+    <!-- Month 10: 53 at $115 + 18 at $125 = 71. Base = 6,095+2,250 = $8,345. Backend = $1,570. Total = $9,915 -->
+    <!-- Month 11: 49 at $115 + 20 at $125 = 69. Base = 5,635+2,500 = $8,135. Backend = $1,526. Total = $9,661 -->
+    <!-- Month 12: 45 at $115 + 22 at $125 = 67. Base = 5,175+2,750 = $7,925. Backend = $1,482. Total = $9,407 -->
+    <div class="scenario-card recommended">
+      <div class="scenario-label green">Scenario C</div>
+      <div class="scenario-title">Enhanced Structure</div>
+      <div class="scenario-subtitle">$115 current clients, $125 new clients. Gaining 2 new/month, losing 3-4/month. Lighter load, higher rate.</div>
+
+      <div class="rate-row">
+        <div class="rate-box">
+          <div class="rate-amount green">$115</div>
+          <div class="rate-label">current clients</div>
+        </div>
+        <div class="rate-box">
+          <div class="rate-amount green">$125</div>
+          <div class="rate-label">new clients</div>
+        </div>
+      </div>
+
+      <table class="month-table">
+        <thead>
+          <tr><th>Month</th><th>Clients</th><th>Monthly Pay</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Month 1</td><td>89</td><td>$12,204</td></tr>
+          <tr><td>Month 2</td><td>87</td><td>$11,949</td></tr>
+          <tr><td>Month 3</td><td>85</td><td>$11,695</td></tr>
+          <tr><td>Month 4</td><td>83</td><td>$11,441</td></tr>
+          <tr><td>Month 5</td><td>81</td><td>$11,187</td></tr>
+          <tr><td>Month 6</td><td>79</td><td>$10,932</td></tr>
+          <tr><td>Month 7</td><td>77</td><td>$10,678</td></tr>
+          <tr><td>Month 8</td><td>75</td><td>$10,424</td></tr>
+          <tr><td>Month 9</td><td>73</td><td>$10,170</td></tr>
+          <tr><td>Month 10</td><td>71</td><td>$9,915</td></tr>
+          <tr><td>Month 11</td><td>69</td><td>$9,661</td></tr>
+          <tr><td>Month 12</td><td>67</td><td>$9,407</td></tr>
+          <tr><td>12-Mo Total</td><td></td><td class="green">$129,663</td></tr>
+        </tbody>
+      </table>
+
+      <div class="perks">
+        <div class="perk-item"><span class="perk-icon yes">&#10003;</span> 89 clients from Day 1</div>
+        <div class="perk-item"><span class="perk-icon yes">&#10003;</span> No backend calls required</div>
+        <div class="perk-item"><span class="perk-icon yes">&#10003;</span> 2 weeks paid time off</div>
+        <div class="perk-item"><span class="perk-icon yes">&#10003;</span> 10% commission on backend deals</div>
+        <div class="perk-item"><span class="perk-icon yes">&#10003;</span> Lighter workload, more family time</div>
+        <div class="perk-item"><span class="perk-icon yes">&#10003;</span> Higher rate on every new client assigned</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- KEY CALLOUT -->
+  <div class="callout">
+    <h3>The Enhanced Structure Promise</h3>
+    <div class="big-number">$10,000+</div>
+    <p>Nine out of twelve months above $10,000, even with a shrinking roster. Fewer clients, less stress, more time at home with your family, and still consistently clearing five figures. By Month 12 with only 67 clients, you're still at $9,407 with significantly less workload than managing 89+ clients.</p>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary">
+    <h2>The 12-Month Bottom Line</h2>
+    <div class="summary-grid">
+      <div class="summary-stat">
+        <div class="number red">$78,500</div>
+        <div class="label">Outside Company</div>
+        <div class="sublabel">Starting from scratch, building 4/month</div>
+      </div>
+      <div class="summary-stat">
+        <div class="number white">$170,714</div>
+        <div class="label">Current Structure</div>
+        <div class="sublabel">$100/client, full ramp 8-9 new/month</div>
+      </div>
+      <div class="summary-stat">
+        <div class="number green">$129,663</div>
+        <div class="label">Enhanced Structure</div>
+        <div class="sublabel">Higher rate, lighter load, more flexibility</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSIGHTS -->
+  <div class="summary">
+    <h2>What This Means</h2>
+    <div class="summary-grid">
+      <div class="summary-stat">
+        <div class="number red">-$51,163</div>
+        <div class="label">Lost Income Year 1</div>
+        <div class="sublabel">Outside company vs. enhanced structure</div>
+      </div>
+      <div class="summary-stat">
+        <div class="number green">$12,204</div>
+        <div class="label">Month 1 Enhanced Pay</div>
+        <div class="sublabel">vs. $2,500 at the outside company</div>
+      </div>
+      <div class="summary-stat">
+        <div class="number green">22 fewer</div>
+        <div class="label">Clients by Month 12</div>
+        <div class="sublabel">67 vs 89 today, still making ~$9,400/mo</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARISON CALLOUT -->
+  <div class="callout">
+    <h3>The Outside Company Reality Check</h3>
+    <p>At $250/client with only 3-5 new clients per month, it would take <strong>over 10 months</strong> just to match what you're making today at the current rate with no raise. The enhanced structure pays <strong>$12,204 in Month 1</strong>. The outside company pays <strong>$2,500 in Month 1</strong>. That's a $9,704 gap from Day 1, while starting over during pregnancy and postpartum with no established client relationships.</p>
+  </div>
+
+  <div class="footnote">
+    Current Structure: 89 clients, +9 new/month, -4 churn/month (net +5). All clients at $100 + 10% backend.<br>
+    Enhanced Structure: 89 clients, +2 new/month at $125, -4 churn/month from $115 pool (net -2). 10% backend on all.<br>
+    Outside Company: 10 clients at start, +4 new/month, ~5% monthly churn. $250/client flat.<br>
+    Backend commissions estimated at ~$22/client/month based on current conversion patterns.
+  </div>
+
+</div>
+</body>
+</html>
