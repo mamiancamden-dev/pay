@@ -1,531 +1,676 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coach Compensation Comparison</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: #0f1419;
-    color: #e8e6e3;
-    padding: 40px 20px;
-  }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAMIAN Fitness Resource Vault</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-  .container {
-    max-width: 1100px;
-    margin: 0 auto;
-  }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f5f0 0%, #fafaf7 100%);
+            color: #333;
+            line-height: 1.6;
+        }
 
-  .header {
-    text-align: center;
-    margin-bottom: 50px;
-  }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
 
-  .header h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.4rem;
-    color: #fff;
-    margin-bottom: 8px;
-    letter-spacing: -0.5px;
-  }
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
 
-  .header p {
-    color: #8899a6;
-    font-size: 1rem;
-    font-weight: 400;
-  }
+        .header img {
+            height: 80px;
+            margin-bottom: 20px;
+        }
 
-  .scenario-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 20px;
-    margin-bottom: 50px;
-  }
+        .header h1 {
+            font-size: 2.5rem;
+            color: #B1CAAB;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
 
-  @media (max-width: 900px) {
-    .scenario-grid { grid-template-columns: 1fr; }
-  }
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
 
-  .scenario-card {
-    background: #1a2028;
-    border-radius: 16px;
-    padding: 28px 24px;
-    border: 1px solid #2a3540;
-    position: relative;
-    overflow: hidden;
-  }
+        .nav-tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #E8E8E8;
+            overflow-x: auto;
+            background: white;
+            border-radius: 8px 8px 0 0;
+            padding: 0;
+        }
 
-  .scenario-card.competitor {
-    border-color: #3d2020;
-    background: linear-gradient(180deg, #1f1618 0%, #1a2028 40%);
-  }
+        .nav-tab {
+            flex: 1;
+            min-width: 150px;
+            padding: 16px 20px;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            background: #f9f9f9;
+            color: #666;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
 
-  .scenario-card.current {
-    border-color: #2a3540;
-  }
+        .nav-tab:hover {
+            background: #f0f0f0;
+            color: #B1CAAB;
+        }
 
-  .scenario-card.recommended {
-    border-color: #1a4d2e;
-    background: linear-gradient(180deg, #141f1a 0%, #1a2028 40%);
-  }
+        .nav-tab.active {
+            background: white;
+            color: #B1CAAB;
+            border-bottom-color: #B1CAAB;
+        }
 
-  .scenario-card.recommended::before {
-    content: 'RECOMMENDED';
-    position: absolute;
-    top: 14px;
-    right: -30px;
-    background: #22c55e;
-    color: #000;
-    font-size: 0.6rem;
-    font-weight: 700;
-    padding: 4px 36px;
-    transform: rotate(35deg);
-    letter-spacing: 1.5px;
-  }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
 
-  .scenario-label {
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
+        .tab-content.active {
+            display: block;
+        }
 
-  .scenario-label.red { color: #ef4444; }
-  .scenario-label.gray { color: #8899a6; }
-  .scenario-label.green { color: #22c55e; }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
 
-  .scenario-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.35rem;
-    color: #fff;
-    margin-bottom: 4px;
-  }
+        .search-box {
+            margin-bottom: 30px;
+            display: flex;
+            gap: 10px;
+        }
 
-  .scenario-subtitle {
-    font-size: 0.8rem;
-    color: #6b7d8e;
-    margin-bottom: 20px;
-    line-height: 1.4;
-  }
+        .search-box input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+        }
 
-  .rate-box {
-    background: #111820;
-    border-radius: 10px;
-    padding: 16px;
-    margin-bottom: 16px;
-    text-align: center;
-  }
+        .search-box input:focus {
+            outline: none;
+            border-color: #B1CAAB;
+            box-shadow: 0 0 0 3px rgba(177, 202, 171, 0.1);
+        }
 
-  .rate-amount {
-    font-size: 2rem;
-    font-weight: 700;
-    color: #fff;
-  }
+        .filter-select {
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+            min-width: 150px;
+        }
 
-  .rate-amount.red { color: #ef4444; }
-  .rate-amount.green { color: #22c55e; }
+        .filter-select:focus {
+            outline: none;
+            border-color: #B1CAAB;
+        }
 
-  .rate-label {
-    font-size: 0.75rem;
-    color: #6b7d8e;
-    margin-top: 2px;
-  }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
 
-  .rate-row {
-    display: flex;
-    gap: 8px;
-  }
+        .card {
+            background: white;
+            border: 1px solid #E8E8E8;
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+        }
 
-  .rate-row .rate-box { flex: 1; }
-  .rate-row .rate-amount { font-size: 1.5rem; }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(177, 202, 171, 0.15);
+            border-color: #B1CAAB;
+        }
 
-  .month-table {
-    width: 100%;
-    margin-top: 16px;
-  }
+        .card-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+            color: #B1CAAB;
+        }
 
-  .month-table th {
-    font-size: 0.65rem;
-    font-weight: 600;
-    color: #6b7d8e;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    text-align: left;
-    padding: 6px 0;
-    border-bottom: 1px solid #2a3540;
-  }
+        .card h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
 
-  .month-table th:last-child,
-  .month-table td:last-child { text-align: right; }
+        .card p {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
 
-  .month-table td {
-    font-size: 0.85rem;
-    padding: 7px 0;
-    border-bottom: 1px solid #1e2830;
-    color: #c5c0b8;
-  }
+        .card-tag {
+            display: inline-block;
+            background: #f0f5ed;
+            color: #B1CAAB;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
 
-  .month-table tr:last-child td {
-    border-bottom: none;
-    font-weight: 700;
-    color: #fff;
-    padding-top: 10px;
-    border-top: 2px solid #2a3540;
-  }
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #B1CAAB;
+            font-weight: 500;
+            font-size: 13px;
+            margin-top: auto;
+        }
 
-  .month-table tr:last-child td.red { color: #ef4444; }
-  .month-table tr:last-child td.green { color: #22c55e; }
+        .card-link:hover {
+            gap: 10px;
+        }
 
-  .perks {
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px solid #2a3540;
-  }
+        .month-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
 
-  .perk-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
-    font-size: 0.8rem;
-  }
+        .month-card {
+            background: white;
+            border: 1px solid #E8E8E8;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
 
-  .perk-icon {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.65rem;
-    flex-shrink: 0;
-    font-weight: 700;
-  }
+        .month-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(177, 202, 171, 0.15);
+            border-color: #B1CAAB;
+        }
 
-  .perk-icon.yes { background: #1a4d2e; color: #22c55e; }
-  .perk-icon.no { background: #3d2020; color: #ef4444; }
-  .perk-icon.na { background: #2a3540; color: #6b7d8e; }
+        .month-card h3 {
+            font-size: 16px;
+            color: #B1CAAB;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
 
-  .summary {
-    background: #1a2028;
-    border-radius: 16px;
-    border: 1px solid #2a3540;
-    padding: 32px;
-    margin-bottom: 40px;
-  }
+        .month-card p {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 12px;
+        }
 
-  .summary h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.6rem;
-    color: #fff;
-    margin-bottom: 20px;
-  }
+        .month-card .month-emoji {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
 
-  .summary-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 16px;
-  }
+        .month-card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #B1CAAB;
+            font-weight: 500;
+            font-size: 12px;
+        }
 
-  @media (max-width: 900px) {
-    .summary-grid { grid-template-columns: 1fr; }
-  }
+        .store-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 16px;
+        }
 
-  .summary-stat {
-    background: #111820;
-    border-radius: 10px;
-    padding: 20px;
-    text-align: center;
-  }
+        .store-card {
+            background: white;
+            border: 1px solid #E8E8E8;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
 
-  .summary-stat .number {
-    font-size: 2rem;
-    font-weight: 700;
-  }
+        .store-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(177, 202, 171, 0.15);
+            border-color: #B1CAAB;
+        }
 
-  .summary-stat .number.red { color: #ef4444; }
-  .summary-stat .number.green { color: #22c55e; }
-  .summary-stat .number.white { color: #fff; }
+        .store-card h3 {
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
 
-  .summary-stat .label {
-    font-size: 0.75rem;
-    color: #6b7d8e;
-    margin-top: 4px;
-  }
+        .store-card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #B1CAAB;
+            font-weight: 500;
+            font-size: 13px;
+        }
 
-  .summary-stat .sublabel {
-    font-size: 0.7rem;
-    color: #4a5968;
-    margin-top: 2px;
-  }
+        .ebook-card {
+            background: white;
+            border: 1px solid #E8E8E8;
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
 
-  .callout {
-    background: linear-gradient(135deg, #1a4d2e 0%, #111820 100%);
-    border: 1px solid #22c55e33;
-    border-radius: 16px;
-    padding: 28px 32px;
-    margin-bottom: 40px;
-    text-align: center;
-  }
+        .ebook-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(177, 202, 171, 0.15);
+            border-color: #B1CAAB;
+        }
 
-  .callout h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.3rem;
-    color: #22c55e;
-    margin-bottom: 10px;
-  }
+        .ebook-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+            color: #B1CAAB;
+        }
 
-  .callout p {
-    color: #a8b8c8;
-    font-size: 0.9rem;
-    line-height: 1.6;
-    max-width: 700px;
-    margin: 0 auto;
-  }
+        .ebook-card h3 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
 
-  .callout .big-number {
-    font-size: 3rem;
-    font-weight: 700;
-    color: #22c55e;
-    margin: 12px 0;
-  }
+        .ebook-card p {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 16px;
+        }
 
-  .footnote {
-    text-align: center;
-    font-size: 0.75rem;
-    color: #4a5968;
-    margin-top: 30px;
-    line-height: 1.6;
-  }
-</style>
+        .ebook-card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #B1CAAB;
+            font-weight: 500;
+            font-size: 13px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .nav-tabs {
+                flex-wrap: wrap;
+            }
+
+            .nav-tab {
+                flex: 0 1 calc(50% - 5px);
+                min-width: auto;
+            }
+
+            .grid, .month-grid, .store-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .filter-select {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 <body>
-<div class="container">
-
-  <div class="header">
-    <h1>Coaching Compensation Comparison</h1>
-    <p>12-Month Projection: Three Scenarios Side by Side</p>
-  </div>
-
-  <div class="scenario-grid">
-
-    <!-- COMPETITOR -->
-    <div class="scenario-card competitor">
-      <div class="scenario-label red">Scenario A</div>
-      <div class="scenario-title">Outside Company</div>
-      <div class="scenario-subtitle">$250/client, starting from 10 clients, gaining ~4/month with churn. Building from scratch.</div>
-
-      <div class="rate-box">
-        <div class="rate-amount red">$250</div>
-        <div class="rate-label">per client / month</div>
-      </div>
-
-      <table class="month-table">
-        <thead>
-          <tr><th>Month</th><th>Clients</th><th>Monthly Pay</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Month 1</td><td>10</td><td>$2,500</td></tr>
-          <tr><td>Month 2</td><td>14</td><td>$3,500</td></tr>
-          <tr><td>Month 3</td><td>17</td><td>$4,250</td></tr>
-          <tr><td>Month 4</td><td>20</td><td>$5,000</td></tr>
-          <tr><td>Month 5</td><td>23</td><td>$5,750</td></tr>
-          <tr><td>Month 6</td><td>26</td><td>$6,500</td></tr>
-          <tr><td>Month 7</td><td>29</td><td>$7,250</td></tr>
-          <tr><td>Month 8</td><td>31</td><td>$7,750</td></tr>
-          <tr><td>Month 9</td><td>33</td><td>$8,250</td></tr>
-          <tr><td>Month 10</td><td>35</td><td>$8,750</td></tr>
-          <tr><td>Month 11</td><td>37</td><td>$9,250</td></tr>
-          <tr><td>Month 12</td><td>39</td><td>$9,750</td></tr>
-          <tr><td>12-Mo Total</td><td></td><td class="red">$78,500</td></tr>
-        </tbody>
-      </table>
-
-      <div class="perks">
-        <div class="perk-item"><span class="perk-icon no">&#10005;</span> Starts from zero, no existing clients</div>
-        <div class="perk-item"><span class="perk-icon no">&#10005;</span> Must complete certifications for top rate</div>
-        <div class="perk-item"><span class="perk-icon na">?</span> Backend/commission structure unclear</div>
-        <div class="perk-item"><span class="perk-icon no">&#10005;</span> Rebuilding while pregnant with 4th child</div>
-        <div class="perk-item"><span class="perk-icon na">?</span> PTO policy unknown</div>
-      </div>
-    </div>
-
-    <!-- CURRENT STRUCTURE -->
-    <!-- 89 start, +9 new/month, -4 churn/month = net +5/month -->
-    <!-- Pay = clients * $100 base + clients * $22.12 backend = clients * $122.12 -->
-    <div class="scenario-card current">
-      <div class="scenario-label gray">Scenario B</div>
-      <div class="scenario-title">Current Structure</div>
-      <div class="scenario-subtitle">$100/client, 89 clients, gaining 8-9 new/month, losing 3-4/month. Full growth, no raise.</div>
-
-      <div class="rate-box">
-        <div class="rate-amount">$100</div>
-        <div class="rate-label">per client / month</div>
-      </div>
-
-      <table class="month-table">
-        <thead>
-          <tr><th>Month</th><th>Clients</th><th>Monthly Pay</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Month 1</td><td>89</td><td>$10,869</td></tr>
-          <tr><td>Month 2</td><td>94</td><td>$11,479</td></tr>
-          <tr><td>Month 3</td><td>99</td><td>$12,090</td></tr>
-          <tr><td>Month 4</td><td>104</td><td>$12,700</td></tr>
-          <tr><td>Month 5</td><td>109</td><td>$13,311</td></tr>
-          <tr><td>Month 6</td><td>114</td><td>$13,921</td></tr>
-          <tr><td>Month 7</td><td>119</td><td>$14,531</td></tr>
-          <tr><td>Month 8</td><td>124</td><td>$15,142</td></tr>
-          <tr><td>Month 9</td><td>129</td><td>$15,752</td></tr>
-          <tr><td>Month 10</td><td>134</td><td>$16,363</td></tr>
-          <tr><td>Month 11</td><td>139</td><td>$16,973</td></tr>
-          <tr><td>Month 12</td><td>144</td><td>$17,583</td></tr>
-          <tr><td>12-Mo Total</td><td></td><td class="white">$170,714</td></tr>
-        </tbody>
-      </table>
-
-      <div class="perks">
-        <div class="perk-item"><span class="perk-icon yes">&#10003;</span> 89 clients from Day 1</div>
-        <div class="perk-item"><span class="perk-icon yes">&#10003;</span> No backend calls required</div>
-        <div class="perk-item"><span class="perk-icon yes">&#10003;</span> 2 weeks paid time off</div>
-        <div class="perk-item"><span class="perk-icon yes">&#10003;</span> 10% commission on backend deals</div>
-        <div class="perk-item"><span class="perk-icon yes">&#10003;</span> Growing roster with steady client flow</div>
-      </div>
-    </div>
-
-    <!-- ENHANCED STRUCTURE -->
-    <!-- 89 start, +2 new/month at $125, -4 churn/month from $115 pool = net -2/month -->
-    <!-- Backend ~$22.12/client -->
-    <!-- Month 1: 89 all at $115 = $10,235 base + $1,969 backend = $12,204 -->
-    <!-- Month 2: 85 at $115 + 2 at $125 = 87 total. Base = 9,775+250 = $10,025. Backend = 87*22.12 = $1,924. Total = $11,949 -->
-    <!-- Month 3: 81 at $115 + 4 at $125 = 85 total. Base = 9,315+500 = $9,815. Backend = 85*22.12 = $1,880. Total = $11,695 -->
-    <!-- Month 4: 77 at $115 + 6 at $125 = 83. Base = 8,855+750 = $9,605. Backend = $1,836. Total = $11,441 -->
-    <!-- Month 5: 73 at $115 + 8 at $125 = 81. Base = 8,395+1,000 = $9,395. Backend = $1,792. Total = $11,187 -->
-    <!-- Month 6: 69 at $115 + 10 at $125 = 79. Base = 7,935+1,250 = $9,185. Backend = $1,747. Total = $10,932 -->
-    <!-- Month 7: 65 at $115 + 12 at $125 = 77. Base = 7,475+1,500 = $8,975. Backend = $1,703. Total = $10,678 -->
-    <!-- Month 8: 61 at $115 + 14 at $125 = 75. Base = 7,015+1,750 = $8,765. Backend = $1,659. Total = $10,424 -->
-    <!-- Month 9: 57 at $115 + 16 at $125 = 73. Base = 6,555+2,000 = $8,555. Backend = $1,615. Total = $10,170 -->
-    <!-- Month 10: 53 at $115 + 18 at $125 = 71. Base = 6,095+2,250 = $8,345. Backend = $1,570. Total = $9,915 -->
-    <!-- Month 11: 49 at $115 + 20 at $125 = 69. Base = 5,635+2,500 = $8,135. Backend = $1,526. Total = $9,661 -->
-    <!-- Month 12: 45 at $115 + 22 at $125 = 67. Base = 5,175+2,750 = $7,925. Backend = $1,482. Total = $9,407 -->
-    <div class="scenario-card recommended">
-      <div class="scenario-label green">Scenario C</div>
-      <div class="scenario-title">Enhanced Structure</div>
-      <div class="scenario-subtitle">$115 current clients, $125 new clients. Gaining 2 new/month, losing 3-4/month. Lighter load, higher rate.</div>
-
-      <div class="rate-row">
-        <div class="rate-box">
-          <div class="rate-amount green">$115</div>
-          <div class="rate-label">current clients</div>
+    <div class="container">
+        <div class="header">
+            <h1>MAMIAN Fitness Resource Vault</h1>
+            <p style="font-size: 16px; font-weight: 500; color: #B1CAAB; margin-top: 8px;">Making fat loss easy wherever, whenever!</p>
         </div>
-        <div class="rate-box">
-          <div class="rate-amount green">$125</div>
-          <div class="rate-label">new clients</div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="switchTab('fastfood', this)">Fast Food Cheat Sheets</button>
+            <button class="nav-tab" onclick="switchTab('groceries', this)">Grocery Lists</button>
+            <button class="nav-tab" onclick="switchTab('mealplans', this)">Monthly Meal Plans</button>
+            <button class="nav-tab" onclick="switchTab('ebooks', this)">Guides & eBooks</button>
         </div>
-      </div>
 
-      <table class="month-table">
-        <thead>
-          <tr><th>Month</th><th>Clients</th><th>Monthly Pay</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Month 1</td><td>89</td><td>$12,204</td></tr>
-          <tr><td>Month 2</td><td>87</td><td>$11,949</td></tr>
-          <tr><td>Month 3</td><td>85</td><td>$11,695</td></tr>
-          <tr><td>Month 4</td><td>83</td><td>$11,441</td></tr>
-          <tr><td>Month 5</td><td>81</td><td>$11,187</td></tr>
-          <tr><td>Month 6</td><td>79</td><td>$10,932</td></tr>
-          <tr><td>Month 7</td><td>77</td><td>$10,678</td></tr>
-          <tr><td>Month 8</td><td>75</td><td>$10,424</td></tr>
-          <tr><td>Month 9</td><td>73</td><td>$10,170</td></tr>
-          <tr><td>Month 10</td><td>71</td><td>$9,915</td></tr>
-          <tr><td>Month 11</td><td>69</td><td>$9,661</td></tr>
-          <tr><td>Month 12</td><td>67</td><td>$9,407</td></tr>
-          <tr><td>12-Mo Total</td><td></td><td class="green">$129,663</td></tr>
-        </tbody>
-      </table>
+        <!-- FAST FOOD TAB -->
+        <div id="fastfood" class="tab-content active">
+            <div class="search-box">
+                <input type="text" id="ffSearch" placeholder="Search fast food restaurants..." onkeyup="filterFastFood()">
+            </div>
+            <div id="ffGrid" class="grid"></div>
+        </div>
 
-      <div class="perks">
-        <div class="perk-item"><span class="perk-icon yes">&#10003;</span> 89 clients from Day 1</div>
-        <div class="perk-item"><span class="perk-icon yes">&#10003;</span> No backend calls required</div>
-        <div class="perk-item"><span class="perk-icon yes">&#10003;</span> 2 weeks paid time off</div>
-        <div class="perk-item"><span class="perk-icon yes">&#10003;</span> 10% commission on backend deals</div>
-        <div class="perk-item"><span class="perk-icon yes">&#10003;</span> Lighter workload, more family time</div>
-        <div class="perk-item"><span class="perk-icon yes">&#10003;</span> Higher rate on every new client assigned</div>
-      </div>
+        <!-- GROCERIES TAB -->
+        <div id="groceries" class="tab-content">
+            <div class="search-box">
+                <input type="text" id="grocerySearch" placeholder="Search by store name..." onkeyup="filterGroceries()">
+                <select class="filter-select" id="categoryFilter" onchange="filterGroceries()">
+                    <option value="">All Stores</option>
+                    <option value="regular">Regular</option>
+                    <option value="vegetarian">Vegetarian</option>
+                    <option value="glutenfree">Gluten Free</option>
+                </select>
+            </div>
+            <div id="groceryGrid" class="store-grid"></div>
+        </div>
+
+        <!-- MEAL PLANS TAB -->
+        <div id="mealplans" class="tab-content">
+            <div class="section-title">12 Monthly Meal Plans</div>
+            <div id="mealPlanGrid" class="month-grid"></div>
+        </div>
+
+        <!-- EBOOKS TAB -->
+        <div id="ebooks" class="tab-content">
+            <div class="search-box">
+                <input type="text" id="ebookSearch" placeholder="Search guides and cookbooks..." onkeyup="filterEbooks()">
+            </div>
+            <div id="ebookGrid" class="grid"></div>
+        </div>
     </div>
 
-  </div>
+    <script>
+        const fastFoodRestaurants = [
+            { name: "McDonald's", icon: "🍔", url: "https://www.canva.com/design/DAGN3riNUDk/zqUSNAsBPUNWDnY9efHkzA/view?utm_content=DAGN3riNUDk&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Chick-fil-A", icon: "🍗", url: "https://www.canva.com/design/DAGN3p9-wN8/vfGlUHDOnclR-FybVcZ0Fg/view?utm_content=DAGN3p9-wN8&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Wendy's", icon: "🍔", url: "https://www.canva.com/design/DAGN33Q1I-s/SOU_ZhQUKfSmpKjp7Y1whQ/view?utm_content=DAGN33Q1I-s&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Burger King", icon: "👑", url: "https://www.canva.com/design/DAGN31dojUY/bLPki6GKOROE1AgOt9OVkw/view?utm_content=DAGN31dojUY&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Jersey Mike's", icon: "🥙", url: "https://www.canva.com/design/DAGN3_73wn0/3dOsX5xXqIzJRc60m7OCWw/view?utm_content=DAGN3_73wn0&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Sonic", icon: "🎯", url: "https://www.canva.com/design/DAGN36kMzEs/VdKTKZR_CzIl3waHgmL4rQ/view?utm_content=DAGN36kMzEs&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Subway", icon: "🥪", url: "https://www.canva.com/design/DAGN3-DXX2c/ZCrLuQcyHhSdplXAUrfnPw/view?utm_content=DAGN3-DXX2c&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Starbucks (Food)", icon: "☕", url: "https://www.canva.com/design/DAGN36kav5Q/cfY2_1ilxfjhQK-2GXBkkA/view?utm_content=DAGN36kav5Q&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Starbucks (Drinks)", icon: "☕", url: "https://www.canva.com/design/DAGN3wmdHQI/bd8jU_PzUJI-rd93ZPP-ig/view?utm_content=DAGN3wmdHQI&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Panda Express", icon: "🥢", url: "https://www.canva.com/design/DAGN3_096hA/whD4eUz4Vkrs_93zM0rPLg/view?utm_content=DAGN3_096hA&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Arby's", icon: "🥩", url: "https://www.canva.com/design/DAGN3z8P5O4/Rttc5fDdBs0w6ruHlPDm6w/view?utm_content=DAGN3z8P5O4&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Dairy Queen", icon: "🍦", url: "https://www.canva.com/design/DAGN3-lNDpc/K1wm4y1l1D3Yzr_uOCuiIw/view?utm_content=DAGN3-lNDpc&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Panera", icon: "🥖", url: "https://www.canva.com/design/DAGN3-kkyjk/Eu1oDLQ2khNEC2xyNa9Hdg/view?utm_content=DAGN3-kkyjk&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Jimmy John's", icon: "🥪", url: "https://www.canva.com/design/DAGN30f2b8w/U1C8Hp5cMrAXoZOSGQmimQ/view?utm_content=DAGN30f2b8w&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Chili's", icon: "🌶️", url: "https://www.canva.com/design/DAGN32oWLZ8/R9TdxN3EtL56nXwhTPVBaw/view?utm_content=DAGN32oWLZ8&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Popeyes", icon: "🍗", url: "https://www.canva.com/design/DAGN3ylok8U/7aCkTTGswgdNOX4EWu9k8A/view?utm_content=DAGN3ylok8U&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Carl's Jr.", icon: "🍔", url: "https://www.canva.com/design/DAGN3x5mIbE/sHfZxmHMX84m5_84JSDVlw/view?utm_content=DAGN3x5mIbE&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Dunkin' Donuts", icon: "🍩", url: "https://www.canva.com/design/DAGN3-XZftU/TqcWsZDCeYaAG65zDmNfpQ/view?utm_content=DAGN3-XZftU&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Whataburger", icon: "🍔", url: "https://www.canva.com/design/DAGN36pDkyc/1mzBaOidr3kz9j388T86pQ/view?utm_content=DAGN36pDkyc&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Del Taco", icon: "🌮", url: "https://www.canva.com/design/DAGN34qouHU/kY760jbPsemN-8XzviroJg/view?utm_content=DAGN34qouHU&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Zaxby's", icon: "🍗", url: "https://www.canva.com/design/DAGN3083vuM/gG8sYKgnvrl4EFwl8Ucw7w/view?utm_content=DAGN3083vuM&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Culver's", icon: "🍔", url: "https://www.canva.com/design/DAGN37QtYQk/8tIjCCs3nFttYiRq_1POqA/view?utm_content=DAGN37QtYQk&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Cava", icon: "🥙", url: "https://www.canva.com/design/DAGN31y31MI/fPCWUjys7ZAHtfu5TOq1fQ/view?utm_content=DAGN31y31MI&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Chipotle", icon: "🌯", url: "https://www.canva.com/design/DAGN31byfVg/YL3L3RcSUYNfYH_snGzEsw/view?utm_content=DAGN31byfVg&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Habit Burger Grill", icon: "🍔", url: "https://www.canva.com/design/DAGN3yqaLCA/QM270nHVhN_3n_d2ZNgyMw/view?utm_content=DAGN3yqaLCA&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Taco Bell", icon: "🔔", url: "https://www.canva.com/design/DAGN3_B8ZQg/UwdW4DNsM3y_7APvrDH2QA/view?utm_content=DAGN3_B8ZQg&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Applebee's", icon: "🍽️", url: "https://www.canva.com/design/DAGN36jUM-A/BkCbJ_7bOI4kujgu75TwAQ/view?utm_content=DAGN36jUM-A&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "In-N-Out", icon: "🍔", url: "https://www.canva.com/design/DAGN33RtYDo/siRFSzR4cBdBINz50eIt8Q/view?utm_content=DAGN33RtYDo&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "El Pollo Loco", icon: "🐔", url: "https://www.canva.com/design/DAGN3xpzwgk/kbuoe0Fn7jZaqxc_QW217g/view?utm_content=DAGN3xpzwgk&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+            { name: "Buffalo Wild Wings", icon: "🍗", url: "https://www.canva.com/design/DAGN3_qIxqs/9LC6nOeKUsyXVRfd6zeDEQ/view?utm_content=DAGN3_qIxqs&utm_campaign=designshare&utm_medium=link&utm_source=editor" }
+        ];
 
-  <!-- KEY CALLOUT -->
-  <div class="callout">
-    <h3>The Enhanced Structure Promise</h3>
-    <div class="big-number">$10,000+</div>
-    <p>Nine out of twelve months above $10,000, even with a shrinking roster. Fewer clients, less stress, more time at home with your family, and still consistently clearing five figures. By Month 12 with only 67 clients, you're still at $9,407 with significantly less workload than managing 89+ clients.</p>
-  </div>
+        const groceryStores = [
+            { name: "Costco Grocery List", category: "regular", icon: "🏬" },
+            { name: "Aldi Grocery List", category: "regular", icon: "🛒" },
+            { name: "Whole Foods Grocery List", category: "regular", icon: "🌱" },
+            { name: "Trader Joe's Grocery List", category: "regular", icon: "🥬" },
+            { name: "Sprouts Grocery List", category: "regular", icon: "🌾" },
+            { name: "Shoprite Grocery List", category: "regular", icon: "🛍️" },
+            { name: "Vons Grocery List", category: "regular", icon: "🏪" },
+            { name: "Target Grocery List", category: "regular", icon: "🎯" },
+            { name: "Publix Grocery List", category: "regular", icon: "🏬" },
+            { name: "Fry's Grocery List", category: "regular", icon: "🛒" },
+            { name: "Walmart Grocery Lists", category: "regular", icon: "📦" },
+            { name: "Thrive Grocery Lists", category: "regular", icon: "✨" },
+            { name: "Wegmans Grocery Lists", category: "regular", icon: "🏪" },
+            { name: "Shnucks Grocery Lists", category: "regular", icon: "🛍️" },
+            { name: "Woodmans Grocery Lists", category: "regular", icon: "🏬" },
+            { name: "Smiths Grocery Lists", category: "regular", icon: "🛒" },
+            { name: "Target Grocery Lists (Veg)", category: "vegetarian", icon: "🥦" },
+            { name: "Costco Grocery Lists (Veg)", category: "vegetarian", icon: "🥕" },
+            { name: "Giant Grocery Lists (Veg)", category: "vegetarian", icon: "🥬" },
+            { name: "Wegmans Grocery List (GF)", category: "glutenfree", icon: "🌾" },
+            { name: "Weis Grocery Lists", category: "regular", icon: "🛍️" },
+            { name: "Rosaurs Grocery List", category: "regular", icon: "🏪" },
+            { name: "H-E-B Grocery Lists", category: "regular", icon: "🛒" },
+            { name: "Safeway Grocery Lists", category: "regular", icon: "🏬" },
+            { name: "Sam's Club Grocery List", category: "regular", icon: "📦" },
+            { name: "Krogers Grocery Lists", category: "regular", icon: "🛍️" },
+            { name: "Tesco Grocery Lists", category: "regular", icon: "🏪" },
+            { name: "Lucky's Grocery Lists", category: "regular", icon: "🍀" },
+            { name: "Kevin's Meal Guide (Meal Inspo)", category: "regular", icon: "👨‍🍳" },
+            { name: "Albertsons Grocery List", category: "regular", icon: "🛒" }
+        ];
 
-  <!-- SUMMARY -->
-  <div class="summary">
-    <h2>The 12-Month Bottom Line</h2>
-    <div class="summary-grid">
-      <div class="summary-stat">
-        <div class="number red">$78,500</div>
-        <div class="label">Outside Company</div>
-        <div class="sublabel">Starting from scratch, building 4/month</div>
-      </div>
-      <div class="summary-stat">
-        <div class="number white">$170,714</div>
-        <div class="label">Current Structure</div>
-        <div class="sublabel">$100/client, full ramp 8-9 new/month</div>
-      </div>
-      <div class="summary-stat">
-        <div class="number green">$129,663</div>
-        <div class="label">Enhanced Structure</div>
-        <div class="sublabel">Higher rate, lighter load, more flexibility</div>
-      </div>
-    </div>
-  </div>
+        const mealPlans = [
+            { month: "January", emoji: "❄️", link: "https://www.canva.com/design/DAF43ilFuWQ/nhonQZ5at-VXMT1MEHLkoA/view" },
+            { month: "February", emoji: "💝", link: "https://www.canva.com/design/DAF8U23GAoY/bB8o6W5vDxpL0Uu7L3M_Lg/view" },
+            { month: "March", emoji: "🌸", link: "https://www.canva.com/design/DAF-kSGplQc/ZygQQWp0_3iJMz-LjnVETQ/view" },
+            { month: "April", emoji: "🌷", link: "https://www.canva.com/design/DAGBSNFGJMg/_A9K5sVNcP9Llaryj1O4sA/view" },
+            { month: "May", emoji: "🌺", link: "https://www.canva.com/design/DAGE25v8Jm0/UOiSM9uFPpLb43i7gDbt7Q/view" },
+            { month: "June", emoji: "☀️", link: "https://www.canva.com/design/DAGHwEWV1RM/6ThYmqZYRRCgxTjvj68Yzg/view" },
+            { month: "July", emoji: "🎆", link: "https://www.canva.com/design/DAFnszxKeL8/n0Jek5AsjgiQgGz_wEdH2Q/view" },
+            { month: "August", emoji: "🏖️", link: "https://www.canva.com/design/DAFrpQIpH3Q/Tp3Xz3m7sq1003J0FgT0eg/view" },
+            { month: "September", emoji: "🍂", link: "https://www.canva.com/design/DAFuVzalO00/IEPC9iAt7UDuDV0P7ZXjhQ/view" },
+            { month: "October", emoji: "🎃", link: "https://www.canva.com/design/DAFxGSCoyDQ/XBZ3WMD6pnEMKeLV2Kqrrg/view" },
+            { month: "November", emoji: "🦃", link: "https://www.canva.com/design/DAFzg0HIV3o/Cn5yXY7cA18dFlXA8aTzNg/view" },
+            { month: "December", emoji: "🎄", link: "https://www.canva.com/design/DAF2-4i2l9w/7l8lSr2371H0vm608-M7fg/view" }
+        ];
 
-  <!-- INSIGHTS -->
-  <div class="summary">
-    <h2>What This Means</h2>
-    <div class="summary-grid">
-      <div class="summary-stat">
-        <div class="number red">-$51,163</div>
-        <div class="label">Lost Income Year 1</div>
-        <div class="sublabel">Outside company vs. enhanced structure</div>
-      </div>
-      <div class="summary-stat">
-        <div class="number green">$12,204</div>
-        <div class="label">Month 1 Enhanced Pay</div>
-        <div class="sublabel">vs. $2,500 at the outside company</div>
-      </div>
-      <div class="summary-stat">
-        <div class="number green">22 fewer</div>
-        <div class="label">Clients by Month 12</div>
-        <div class="sublabel">67 vs 89 today, still making ~$9,400/mo</div>
-      </div>
-    </div>
-  </div>
+        const ebooks = [
+            { name: "Everything Macros Guide", desc: "Macro help, tips & recommendations", link: "https://www.canva.com/design/DAFSRPT7o_k/WmUcbgTDxw3La5CZoJEPvQ/view", icon: "📊" },
+            { name: "Cam's Cookbook", desc: "100 macro-friendly recipes", link: "https://www.canva.com/design/DAFSRJsYdck/CsXorGKRvuwJ-OiHN5iSaA/view", icon: "👨‍🍳" },
+            { name: "Holiday Guide", desc: "Workouts, Starbucks orders, recipes & tips", link: "https://www.canva.com/design/DAFSRPlQInA/gxThB4cCDyldY6sXzEdB9w/view", icon: "🎉" },
+            { name: "Warm Up Guide", desc: "Pre-workout stretches & exercises", link: "https://www.canva.com/design/DAFSRIevapU/-_tvycGRl6EFDtC-527fMQ/view", icon: "🔥" },
+            { name: "Stretching Guide", desc: "Post-workout recovery stretches", link: "https://www.canva.com/design/DAFSRC42HRU/JUHY_d7sxuKJhhXVy8VicQ/view", icon: "🧘" },
+            { name: "Lifting Guide", desc: "General tips & weightlifting terminology", link: "https://www.canva.com/design/DAFSRAi-KQI/bI713PScx8LH9CTKOcr3UA/view", icon: "💪" },
+            { name: "Camden's Cocktails", desc: "25 lowcal cocktail versions + beer, wine & seltzer", link: "https://www.canva.com/design/DAGBsvsQcjk/hcirg0vNm3BisG5pdKn-dg/view", icon: "🍸" },
+            { name: "Ninja Creami Guide", desc: "25 Ninja Creami recipes & frozen treats", link: "https://www.canva.com/design/DAF0720rYEA/4hpdcTOKs2l2078yJ10qRg/view", icon: "🥤" },
+            { name: "Recipe Favs", desc: "Extra recipes that just SLAP", link: "https://www.canva.com/design/DAFny7hxz5k/cQfaKnAiLrceLpG1bCJypA/view", icon: "⭐" }
+        ];
 
-  <!-- COMPARISON CALLOUT -->
-  <div class="callout">
-    <h3>The Outside Company Reality Check</h3>
-    <p>At $250/client with only 3-5 new clients per month, it would take <strong>over 10 months</strong> just to match what you're making today at the current rate with no raise. The enhanced structure pays <strong>$12,204 in Month 1</strong>. The outside company pays <strong>$2,500 in Month 1</strong>. That's a $9,704 gap from Day 1, while starting over during pregnancy and postpartum with no established client relationships.</p>
-  </div>
+        const fastFoodPDF = "/mnt/user-data/uploads/Fast_Food_Cheat_Sheets__2_.pdf";
 
-  <div class="footnote">
-    Current Structure: 89 clients, +9 new/month, -4 churn/month (net +5). All clients at $100 + 10% backend.<br>
-    Enhanced Structure: 89 clients, +2 new/month at $125, -4 churn/month from $115 pool (net -2). 10% backend on all.<br>
-    Outside Company: 10 clients at start, +4 new/month, ~5% monthly churn. $250/client flat.<br>
-    Backend commissions estimated at ~$22/client/month based on current conversion patterns.
-  </div>
+        function renderFastFood() {
+            const grid = document.getElementById('ffGrid');
+            grid.innerHTML = fastFoodRestaurants.map(restaurant => `
+                <a href="${restaurant.url}" target="_blank" class="card">
+                    <div class="card-icon">${restaurant.icon}</div>
+                    <h3>${restaurant.name}</h3>
+                    <div class="card-link">View → </div>
+                </a>
+            `).join('');
+        }
 
-</div>
+        function renderGroceries() {
+            const grid = document.getElementById('groceryGrid');
+            const stores = groceryStores.map(store => {
+                const storeKey = store.name.toLowerCase().replace(/[^a-z0-9]/g, '');
+                const flipsnackBase = "https://www.flipsnack.com/87AFDD99E8C/";
+                const flipsnackMap = {
+                    "costcogrocerylist": "costco-grocery-list",
+                    "aldigrocerylist": "aldi-grocery-list",
+                    "wholefoodsgrocerylist": "grocery-lists-9",
+                    "traderjoesgrocerylist": "trader-joe-s-grocery-list-mamian-fitness",
+                    "sproutsgrocerylist": "sprouts-grocery-list",
+                    "shopritegrocerylist": "shoprite-grocery-list",
+                    "vonsgrocerylist": "vons-grocery-list",
+                    "targetgrocerylist": "target-grocery-list",
+                    "publix grocerylist": "publix-grocery-list",
+                    "frysgrocerylist": "fry-s-grocery-lists",
+                    "walmartgrocerylists": "walmart-grocery-lists",
+                    "thrivegrocerylists": "thrive-grocery-lists",
+                    "wegmansgrocerylists": "wegmans-grocery-lists",
+                    "shnucksgrocerylists": "shnucks-grocery-lists",
+                    "woodmansgrocerylists": "woodmans-grocery-lists",
+                    "smithsgrocerylists": "smiths-grocery-lists",
+                    "targetgrocerylistveg": "veg-target-grocery-lists",
+                    "costcogrocerylistveg": "veg-costco-grocery-lists",
+                    "giantgrocerylistveg": "veg-giant-grocery-lists",
+                    "wegmansgrocerylistgf": "gf-wegmans-grocery-lists",
+                    "weisgrocerylists": "weis-grocery-lists",
+                    "rosaursgrocerylist": "rosauras-grocery-lists",
+                    "hebgrocerylists": "h-e-b-grocery-lists",
+                    "safewaygrocerylists": "safeway-grocery-lists",
+                    "samsclubgrocerylist": "sam-s-club-grocery-lists",
+                    "krogersgrocerylists": "krogers-grocery-lists",
+                    "tescogrocerylists": "tesco-grocery-lists",
+                    "luckysgrocerylists": "lucky-s-grocery-lists",
+                    "kevinsmealguide": "kevin-s-meal-guide",
+                    "albertsonsgrocerylist": "albertsons-grocery-list"
+                };
+                return {
+                    ...store,
+                    link: flipsnackBase + (flipsnackMap[storeKey] || storeKey) + "/full-view.html"
+                };
+            });
+
+            grid.innerHTML = stores.map(store => `
+                <a href="${store.link}" target="_blank" class="store-card">
+                    <div style="font-size: 28px; margin-bottom: 12px;">${store.icon}</div>
+                    <h3>${store.name}</h3>
+                    <div class="store-card-link">View List →</div>
+                </a>
+            `).join('');
+        }
+
+        function renderMealPlans() {
+            const grid = document.getElementById('mealPlanGrid');
+            grid.innerHTML = mealPlans.map(plan => `
+                <a href="${plan.link}" target="_blank" class="month-card">
+                    <div class="month-emoji">${plan.emoji}</div>
+                    <h3>${plan.month}</h3>
+                    <p>15 recipes</p>
+                    <div class="month-card-link">View →</div>
+                </a>
+            `).join('');
+        }
+
+        function renderEbooks() {
+            const grid = document.getElementById('ebookGrid');
+            grid.innerHTML = ebooks.map(book => `
+                <a href="${book.link}" target="_blank" class="card">
+                    <div class="card-icon">${book.icon}</div>
+                    <h3>${book.name}</h3>
+                    <p>${book.desc}</p>
+                    <div class="card-link">View →</div>
+                </a>
+            `).join('');
+        }
+
+        function filterFastFood() {
+            const search = document.getElementById('ffSearch').value.toLowerCase();
+            const cards = document.querySelectorAll('#ffGrid .card');
+            cards.forEach(card => {
+                const name = card.querySelector('h3').textContent.toLowerCase();
+                card.style.display = name.includes(search) ? 'flex' : 'none';
+            });
+        }
+
+        function filterGroceries() {
+            const search = document.getElementById('grocerySearch').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            const cards = document.querySelectorAll('#groceryGrid .store-card');
+            cards.forEach(card => {
+                const name = card.querySelector('h3').textContent.toLowerCase();
+                const categoryMatch = !category || 
+                    (category === 'regular' && !name.includes('veg') && !name.includes('gf')) ||
+                    (category === 'vegetarian' && name.includes('veg')) ||
+                    (category === 'glutenfree' && name.includes('gf'));
+                card.style.display = name.includes(search) && categoryMatch ? 'block' : 'none';
+            });
+        }
+
+        function filterEbooks() {
+            const search = document.getElementById('ebookSearch').value.toLowerCase();
+            const cards = document.querySelectorAll('#ebookGrid .card');
+            cards.forEach(card => {
+                const name = card.querySelector('h3').textContent.toLowerCase();
+                const desc = card.querySelector('p').textContent.toLowerCase();
+                card.style.display = (name.includes(search) || desc.includes(search)) ? 'flex' : 'none';
+            });
+        }
+
+        function switchTab(tabName, element) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.getElementById(tabName).classList.add('active');
+            element.classList.add('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFastFood();
+            renderGroceries();
+            renderMealPlans();
+            renderEbooks();
+        });
+    </script>
 </body>
 </html>
